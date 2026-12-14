@@ -1,9 +1,14 @@
 {
-  "detector": "keyword",
-  "target_url": "YOUR_BOOKMYSHOW_URL",
-  "keyword": "XB",
-  "movie": "Avengers: Doomsday",
-  "venue_label": "XB Mall",
   "telegram_bot_token": "",
-  "telegram_chat_id": ""
+  "telegram_chat_id": "",
+  "monitors": [
+    {
+      "id": "xb_mall",
+      "detector": "keyword",
+      "target_url": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday/buytickets/ET00526287/20261217?etCodes=*&language=english&refEventCode=ET00526287",
+      "keyword": "XB",
+      "movie": "Avengers: Doomsday",
+      "venue_label": "XB Mall"
+    }
+  ]
 }
