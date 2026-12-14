@@ -108,8 +108,11 @@ def load_monitors():
     seen_ids = set()
 
     for index, item in enumerate(monitor_items, start=1):
-        cfg = dict(shared)
-        cfg.update(item)
+        cfg = dict(item)
+
+        for key, value in shared.items():
+            if not cfg.get(key):
+                cfg[key] = value
         cfg = build_target_url(cfg)
 
         monitor_id = cfg.get("id") or f"monitor_{index}"
@@ -122,7 +125,9 @@ def load_monitors():
         required = ["target_url", "telegram_bot_token", "telegram_chat_id"]
         if detector in ("bms_date", "venue_date"):
             required.append("requested_date")
-        elif detector != "venue_date":
+        elif detector == "keyword":
+            required.append("keyword")
+        else:
             required.append("theatre")
 
         if detector == "venue_date" and not (
@@ -271,10 +276,18 @@ def is_available_generic(page_text, cfg):
 
 def is_available(page_text, cfg):
     detector = cfg.get("detector")
+
+    if detector == "keyword":
+        keyword = cfg["keyword"]
+        pattern = r"\b" + re.escape(keyword) + r"\b"
+        return bool(re.search(pattern, page_text, re.IGNORECASE))
+
     if detector == "venue_date":
         return is_available_venue_date(page_text, cfg)
+
     if detector == "bms_date":
         return is_available_bms_date(page_text, cfg)
+
     return is_available_generic(page_text, cfg)
 
 
@@ -300,6 +313,18 @@ def load_states(monitors):
 
 
 def build_alert_message(cfg):
+
+    if cfg.get("detector") == "keyword":
+        return (
+            "🔔 New Theatre Detected!\n\n"
+            f"{cfg.get('movie', 'Movie')}\n"
+            f"Theatre: {cfg.get('venue_label', cfg['keyword'])}\n"
+            f"Keyword: {cfg['keyword']}\n\n"
+            f"Check here: {cfg['target_url']}"
+        )
+
+    # Keep your existing booking alert message below this
+    
     requested_date = cfg.get("requested_date")
     if requested_date and len(requested_date) == 8:
         pretty_date = (
