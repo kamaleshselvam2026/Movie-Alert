@@ -12,7 +12,7 @@
     "checked_at": null
   },
   "xb_mall": {
-    "available": false,
-    "checked_at": null
+    "available": true,
+    "checked_at": 1797256469
   }
 }
