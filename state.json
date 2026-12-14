@@ -10,5 +10,9 @@
   "monitor_1": {
     "available": false,
     "checked_at": null
+  },
+  "xb_mall": {
+    "available": false,
+    "checked_at": null
   }
 }
