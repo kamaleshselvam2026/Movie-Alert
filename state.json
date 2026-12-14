@@ -6,5 +6,9 @@
   "dune_part_three": {
     "available": true,
     "checked_at": 1795302950
+  },
+  "monitor_1": {
+    "available": false,
+    "checked_at": null
   }
 }
