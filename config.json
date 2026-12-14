@@ -1,15 +1,9 @@
 {
-  "monitors": [
-    {
-      "id": "doomsday",
-      "detector": "venue_date",
-      "movie": "Avengers: Doomsday",
-      "requested_date": "20261218",
-      "venue_codes": [
-        "RAKK"
-      ],
-      "venue_label": "Multiple Chennai Theatres",
-      "url_template": "https://in.bookmyshow.com/movies/chennai/avengers-doomsday/buytickets/ET00526306/{date}?etCodes=*&language=english&refEventCode=ET00526306"
-    }
-  ]
+  "detector": "keyword",
+  "target_url": "YOUR_BOOKMYSHOW_URL",
+  "keyword": "XB",
+  "movie": "Avengers: Doomsday",
+  "venue_label": "XB Mall",
+  "telegram_bot_token": "",
+  "telegram_chat_id": ""
 }
